@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: pencil-sketch-studio
+    runtime: docker
+    plan: starter         # free plan has 512 MB RAM and 100s request timeout — too small for video
+    autoDeploy: true
+    healthCheckPath: /healthz
+    envVars:
+      - key: MAX_UPLOAD_MB
+        value: "512"
+      - key: FFMPEG_TIMEOUT_SEC
+        value: "3600"
+      - key: CLEANUP_HOURS
+        value: "2"
+      - key: PYTHONUNBUFFERED
+        value: "1"

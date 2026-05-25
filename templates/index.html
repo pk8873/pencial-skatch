@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pencil Sketch Video Studio</title>
+<meta name="description" content="Convert any video into a pencil sketch — free, open source, in your browser." />
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">✎</span>
+    <span>Pencil Sketch Studio</span>
+  </div>
+  <nav>
+    <a href="#how">How it works</a>
+    <a href="https://github.com" target="_blank" rel="noopener">Source</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Turn any video into a <span class="accent">pencil sketch</span>.</h1>
+    <p class="sub">Upload a clip — get a hand-drawn animation back. Free, open source, runs on your server. Up to {{ max_mb }} MB · {{ allowed|join(', ') }}.</p>
+  </section>
+
+  <section class="card">
+    <form id="upload-form">
+      <label class="drop" id="drop">
+        <input type="file" name="video" id="file" accept="video/*" hidden />
+        <div class="drop-inner">
+          <div class="drop-icon">⇪</div>
+          <div><strong>Drop a video here</strong> or click to browse</div>
+          <div class="muted" id="file-name">No file selected</div>
+        </div>
+      </label>
+
+      <div class="controls">
+        <div class="control">
+          <label for="intensity">Stroke softness <span id="intensity-val">21</span></label>
+          <input type="range" id="intensity" name="intensity" min="3" max="51" step="2" value="21" />
+        </div>
+        <div class="control">
+          <label for="color_blend">Color match <span id="blend-val">0%</span></label>
+          <input type="range" id="color_blend" name="color_blend" min="0" max="1" step="0.05" value="0" />
+        </div>
+      </div>
+
+      <button type="submit" id="go" disabled>Generate sketch video</button>
+    </form>
+  </section>
+
+  <section class="card hidden" id="progress-card">
+    <h2>Processing…</h2>
+    <div class="bar"><div class="bar-fill" id="bar-fill"></div></div>
+    <div class="muted" id="progress-text">Starting…</div>
+  </section>
+
+  <section class="card hidden" id="result-card">
+    <h2>Result</h2>
+    <div class="timeline">
+      <div class="track">
+        <h3>Original</h3>
+        <video id="orig-video" controls></video>
+      </div>
+      <div class="track">
+        <h3>Pencil sketch</h3>
+        <video id="sketch-video" controls></video>
+      </div>
+    </div>
+    <div class="meta" id="meta"></div>
+    <a id="download" class="button" download>Download sketch video</a>
+  </section>
+
+  <section id="how" class="how">
+    <h2>How it works</h2>
+    <ol>
+      <li><strong>Upload</strong> any video up to {{ max_mb }} MB.</li>
+      <li>Frames are converted with an <strong>inverted Gaussian dodge</strong> — the classic pencil-sketch math.</li>
+      <li>Optionally blend the original color back in for a colored-pencil look.</li>
+      <li>Audio from the original is muxed back with FFmpeg.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  Built with Flask · OpenCV · FFmpeg — 100% free &amp; open source.
+</footer>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
